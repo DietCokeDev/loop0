@@ -206,6 +206,18 @@ static void hung(int k) { after_hang = true; CHECK(power_up(k ? 80000 : 48000));
 static void on_usb(int k) { usb = true; chg = k; CHECK(power_up(20000)); CHECK(k ? field_us > 15e6 && sending() : field_us < 3e6 && !pin[PIN_BOOST]); }
 /* off the band: asleep nearly all the time, never a volt on the transmitter */
 static void off_band(int k) { (void)k; band = false; CHECK(power_up(600000) && field_us == 0 && boost_at == 0 && sleep_us > 580e6); }
+/* a drive that is not in the table, which charger_sm.c never gives: the lowest voltage, not the highest */
+static void bad_drive(int k)
+{
+	struct tx t = {.step = 10, .zero = 7600};
+	struct ch_out o = {.boost = true, .rf = true, .drive = (uint8_t)k};
+	struct ch_in i = {.cell_mv = 3900};
+
+	CHECK(power_up(1500) && sending());
+	end_us = 1e12; reg_a[R_REG] = 0xF8;
+	tx_step(&t, &o, &i);
+	CHECK(reg_a[R_REG] == (0x80 | LK_REG[0] << 3) && t.rf);
+}
 static void one(void (*f)(int), int k)
 {
 	int p[2], v[2] = {0, 1};
@@ -229,6 +241,7 @@ int main(void)
 	one(metal_first, 0); one(bus_stuck, 0); one(amp_dead, 0); one(amp_dead, 1); one(amp_dies, 0); one(coil_reading_dead, 0);
 	for (int k = -1; k < 700; k += k < 40 ? 1 : 7) one(one_nak, k);
 	one(hung, 0); one(hung, 1); one(on_usb, 0); one(on_usb, 1); one(off_band, 0);
+	one(bad_drive, LK_DRIVES); one(bad_drive, 255);
 	printf("main.c: %d checks, %d failed\n", checks, fails);
 	return fails != 0;
 }

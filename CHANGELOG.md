@@ -1,5 +1,17 @@
 # What changed
 
+## Four requests from SID-6921, 30 December 2026
+
+All four are from [SID-6921](https://github.com/SID-6921). The band's files did not change, so 0.13.1 is still the newest. **The charger's file did: use the new `charger.bin`.**
+
+| Before | Now | Request |
+|---|---|---|
+| App: a day with a Ready score of 0 had no bar at all in the week | It has a small one. A test for it is new | #22 |
+| Dart SDK: extra bytes behind the list of alarms were read as alarms that do not exist | It reads as many as the band says, like the Python and JavaScript SDKs | #23 |
+| App: if two lists that belong together stopped matching, a wrong label, colour or page would show without a word | A test run stops there | #24 |
+| Band: the settings of the motor and the lights rely on the order of two names | The build stops if the order changes | #25 |
+| Charger: a drive level outside the table would have read past its end. The logic never gives one | It takes the lowest voltage. A test for it is new | #25, the lowest instead of the highest is ours |
+
 ## Firmware 0.13.1, 29 December 2026
 
 **Do not flash anything older. Use this one.** Tested on a computer, not on a real band.

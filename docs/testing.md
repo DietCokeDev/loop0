@@ -94,7 +94,7 @@ What it cannot show: no phone connects in it, and a mistake we made in reading a
 | Pulse, variability, motion cancelling, sleep | 254,000 checks | pass |
 | Double tap, charging, radio, update rules | 477 bus faults, 180,038, 1,884 and 4,514 checks | pass |
 | Update | MCUboot's own code, about 2,000 power cuts, one at every step | the band always starts |
-| Charger pack | 4,212 checks with the simulated coils and a model of both chips | pass |
+| Charger pack | 4,216 checks with the simulated coils and a model of both chips | pass |
 | The tests themselves | 32 faults put into the code on purpose | each one is found |
 | GreenPAK | [77 checks of the circuit](../firmware/greenpak/README.md#see-it-work-no-chip-needed) at three clocks, 252 places where a wrong bit matters, 1,094 checks of the programmer | every wrong bit is noticed |
 | Python, JavaScript, Dart | The same nights and ECGs through all three | same numbers |

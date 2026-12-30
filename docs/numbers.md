@@ -67,11 +67,11 @@ The 120 mAh cell: 12 days likely, 8 at worst, by calculation from the datasheets
 | The real program on an emulated ARM, with every part dead or its wires held | 63 cases |
 | The flash files themselves in a model of the Ambiq chip (Renode) | 16 cases |
 | The same files in a second company's model of it (Simantic) | 14 cases |
-| Charger pack | 4,212 |
+| Charger pack | 4,216 |
 | GreenPAK circuit alone, from its 256 bytes, at three clocks | 77 |
 | GreenPAK chip file, and its programmer | 93 and 1,094 |
 
-The phone app adds 146 tests: every screen on five phone sizes, and the whole app against the band's firmware. The Dart SDK adds 40. The band firmware (176 KB of 1,952 KB)
+The phone app adds 147 tests: every screen on five phone sizes, and the whole app against the band's firmware. The Dart SDK adds 41. The band firmware (176 KB of 1,952 KB)
 and the charger firmware compile for their chips.
 
 They show that the code does what was meant, not that the band is accurate.

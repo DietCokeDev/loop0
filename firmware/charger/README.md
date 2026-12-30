@@ -1,7 +1,7 @@
 # Charger pack firmware
 For the CH32V003 (U4) that runs the ST25R3916B transmitter (U1) at 13.56 MHz.
 
-**Tested on a computer, and it compiles: 5,040 bytes of 16 KB. It has never run on hardware.**
+**Tested on a computer, and it compiles: 5,044 bytes of 16 KB. It has never run on hardware.**
 
 ## Flash
 A finished file and the commands are in [`ready-to-flash`](../ready-to-flash/README.md#charger).
